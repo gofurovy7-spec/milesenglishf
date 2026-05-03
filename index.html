@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bymiles IELTS Pro</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✍</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+[data-theme=dark]{--bg:#060608;--s1:#0E0E12;--s2:#16161C;--s3:#1E1E26;--s4:#26262F;--s5:#2E2E38;--t1:#EEEEFF;--t2:#7070A0;--t3:#3A3A58;--bd:#1A1A28;--bd2:#262638;--acc:#5B5BFF;--ok:#00CC7A;--warn:#F5A623;--err:#FF4560;--gold:#F5A623}
+[data-theme=light]{--bg:#F6F6FC;--s1:#FFFFFF;--s2:#F0F0F8;--s3:#E8E8F2;--s4:#E0E0EC;--s5:#D4D4E8;--t1:#0A0A24;--t2:#5C5C88;--t3:#A8A8C4;--bd:#E0E0EE;--bd2:#CECEDE;--acc:#4040E0;--ok:#009960;--warn:#C87800;--err:#CC3050;--gold:#C87800}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-width:thin;scrollbar-color:var(--s5) transparent}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--s5)}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;font-size:14px;line-height:1.65;transition:background .15s,color .15s}
+.mono{font-family:'IBM Plex Mono',monospace}
+button{cursor:pointer;font-family:'IBM Plex Sans',sans-serif;border:none;outline:none;background:none;color:inherit}
+input,textarea{font-family:'IBM Plex Sans',sans-serif;color:var(--t1);outline:none;background:none}
+.hidden{display:none!important}
+
+/* SCREEN */
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:100;padding:24px}
+.sc-box{width:100%;max-width:380px}
+.sc-mark{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:48px}
+.sc-mark b{color:var(--acc)}
+.sc-h{font-size:21px;font-weight:600;letter-spacing:-.3px;margin-bottom:6px}
+.sc-p{font-size:13px;color:var(--t2);line-height:1.75;margin-bottom:24px}
+.sc-feats{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+.sc-feat{font-size:13px;color:var(--t2);display:flex;gap:8px}
+.sc-feat::before{content:'→';color:var(--acc);font-family:'IBM Plex Mono',monospace;font-size:11px;margin-top:1px;flex-shrink:0}
+
+/* FIELD */
+.f-wrap{margin-bottom:10px}
+.f-lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);display:block;margin-bottom:6px}
+.f{width:100%;padding:10px 12px;background:var(--s2);border:1px solid var(--bd2);color:var(--t1);font-size:14px;transition:border .12s}
+.f:focus{border-color:var(--acc)}
+.f::placeholder{color:var(--t3)}
+.f-key{font-family:'IBM Plex Mono',monospace;letter-spacing:2px;text-align:center;text-transform:uppercase;font-size:15px}
+.f-err{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--err);height:18px;margin:5px 0}
+
+/* BTN */
+.btn{padding:10px 20px;font-size:13px;font-weight:600;letter-spacing:.03em;border:1px solid transparent;cursor:pointer;transition:all .12s;font-family:'IBM Plex Sans',sans-serif}
+.btn-p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn-p:hover{filter:brightness(1.1)}
+.btn-p:disabled{opacity:.3;cursor:not-allowed;filter:none}
+.btn-g{background:transparent;border-color:var(--bd2);color:var(--t2)}
+.btn-g:hover{border-color:var(--t2);color:var(--t1)}
+.btn-full{width:100%}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-err{background:rgba(255,69,96,.08);border:1px solid rgba(255,69,96,.2);color:var(--err)}
+.btn-err:hover{background:rgba(255,69,96,.14)}
+
+/* APP */
+#app{display:flex;min-height:100vh}
+#sb{width:220px;background:var(--s1);border-right:1px solid var(--bd);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0}
+.sb-top{padding:22px 20px 18px;border-bottom:1px solid var(--bd)}
+.sb-wm{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
+.sb-wm b{color:var(--acc)}
+.sb-name{font-size:15px;font-weight:600;color:var(--t1);margin-top:3px;letter-spacing:-.2px}
+
+.sb-cred{padding:14px 20px;border-bottom:1px solid var(--bd)}
+.sb-cred-lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.sb-cred-bar{height:2px;background:var(--s4);margin-bottom:7px}
+.sb-cred-fill{height:100%;background:var(--acc);transition:width .4s}
+.sb-cred-meta{display:flex;justify-content:space-between}
+.sb-cred-n{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:600;color:var(--t1)}
+.sb-cred-u{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--t3)}
+.sb-cred-d{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--t3)}
+
+.sb-nav{flex:1;padding:6px 0;overflow-y:auto}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 20px;font-size:13px;font-weight:500;color:var(--t2);transition:all .1s;cursor:pointer;border-left:2px solid transparent;user-select:none}
+.ni:hover{color:var(--t1);background:var(--s2)}
+.ni.on{color:var(--t1);border-left-color:var(--acc);background:var(--s2)}
+.ni-i{font-size:13px;width:18px;text-align:center;opacity:.7}
+
+.sb-bot{padding:14px 20px;border-top:1px solid var(--bd)}
+.th-row{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.th-lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t3)}
+.tog{width:30px;height:16px;background:var(--s5);border-radius:8px;position:relative;transition:background .12s;flex-shrink:0}
+.tog.on{background:var(--acc)}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .12s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tog.on::after{left:16px}
+
+/* MAIN */
+#mn{flex:1;overflow-y:auto;padding:36px 44px;max-width:720px}
+.view{display:none}
+.view.on{display:block}
+.ph{margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--bd)}
+.ph-t{font-size:19px;font-weight:600;letter-spacing:-.3px}
+.ph-s{font-size:13px;color:var(--t2);margin-top:3px}
+
+/* TASK TOGGLE */
+.task-tog{display:flex;border:1px solid var(--bd2);margin-bottom:18px}
+.tt{flex:1;padding:10px;font-size:12px;font-weight:500;color:var(--t2);background:none;border:none;cursor:pointer;transition:all .1s;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;border-right:1px solid var(--bd2)}
+.tt:last-child{border-right:none}
+.tt.on{background:var(--s2);color:var(--t1)}
+
+/* PART TABS */
+.ptabs{display:flex;gap:6px;margin-bottom:18px}
+.ptab{padding:6px 14px;font-size:11px;font-weight:600;font-family:'IBM Plex Mono',monospace;letter-spacing:.06em;color:var(--t3);border:1px solid var(--bd2);background:transparent;cursor:pointer;transition:all .1s}
+.ptab.on{color:var(--acc);border-color:var(--acc)}
+
+/* FORM */
+.fsec{margin-bottom:14px}
+.fw{position:relative}
+textarea.f{width:100%;min-height:190px;resize:vertical;padding:12px;line-height:1.75;display:block;font-size:14px}
+.wc{position:absolute;bottom:9px;right:10px;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--t3);pointer-events:none}
+.wc.ok{color:var(--ok)}
+.wc.w{color:var(--err)}
+.act-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.act-h{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t3)}
+
+/* LOADING */
+.ld{padding:36px 0;text-align:center}
+.ld-sp{width:28px;height:28px;border:2px solid var(--s4);border-top-color:var(--acc);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld-t{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3)}
+
+/* ALERT */
+.alert{padding:10px 14px;border-left:2px solid;font-family:'IBM Plex Mono',monospace;font-size:12px;margin-bottom:14px}
+.alert-err{border-color:var(--err);color:var(--err);background:rgba(255,69,96,.05)}
+.alert-warn{border-color:var(--warn);color:var(--warn);background:rgba(245,166,35,.05)}
+
+/* RESULTS */
+.res-top{display:flex;align-items:flex-start;gap:20px;padding:20px;background:var(--s1);border:1px solid var(--bd2);margin-bottom:1px}
+.res-band{flex-shrink:0;text-align:center}
+.res-band-n{font-family:'IBM Plex Mono',monospace;font-size:36px;font-weight:600;line-height:1}
+.res-band-l{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-top:4px}
+.res-sep{width:1px;background:var(--bd2);align-self:stretch}
+.res-info{}
+.res-info-title{font-size:15px;font-weight:600;margin-bottom:4px}
+.res-info-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:2px 8px;border:1px solid;margin-bottom:8px;display:inline-block;letter-spacing:.04em}
+.res-info-sum{font-size:13px;color:var(--t2);line-height:1.7}
+
+.crits{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);margin-bottom:1px}
+.crit{background:var(--s1);padding:16px 18px}
+.crit-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.crit-name{font-size:13px;font-weight:600}
+.crit-abbr{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--t3);margin-top:2px}
+.crit-sc{font-family:'IBM Plex Mono',monospace;font-size:21px;font-weight:600}
+.crit-bar{height:2px;background:var(--s4);margin-bottom:9px}
+.crit-bar-fill{height:100%;transition:width .7s}
+.crit-fb{font-size:12px;color:var(--t2);line-height:1.65}
+
+.det{background:var(--s1);border:1px solid var(--bd);padding:18px;margin-bottom:1px}
+.det-h{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--bd)}
+.ei{padding:10px 12px;background:var(--s2);border-left:2px solid var(--err);margin-bottom:7px}
+.ei-o{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--err);text-decoration:line-through;margin-bottom:2px}
+.ei-f{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ok);margin-bottom:3px}
+.ei-w{font-size:12px;color:var(--t2);line-height:1.6}
+.vi{padding:10px 12px;background:var(--s2);border-left:2px solid var(--gold);margin-bottom:7px}
+.vi-f{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--t3);text-decoration:line-through;margin-bottom:2px}
+.vi-t{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gold);margin-bottom:3px}
+.vi-w{font-size:12px;color:var(--t2);line-height:1.6}
+.ti{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.ti:last-child{border-bottom:none}
+.ti-n{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--t3);flex-shrink:0;margin-top:2px}
+.ti-t{font-size:13px;color:var(--t1);line-height:1.65}
+
+/* HISTORY */
+.hr{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--bd);cursor:pointer;transition:opacity .1s}
+.hr:hover{opacity:.7}
+.hr-b{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;width:32px;flex-shrink:0}
+.hr-meta{flex:1;min-width:0}
+.hr-type{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--t3);margin-bottom:2px;letter-spacing:.06em}
+.hr-prev{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t1)}
+.hr-date{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--t3);flex-shrink:0}
+.hr-del{font-size:13px;color:var(--t3);padding:2px 4px}
+.hr-del:hover{color:var(--err)}
+
+/* GUIDE */
+.guide-table{width:100%;border-collapse:collapse;margin-bottom:24px}
+.guide-table th{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);padding:7px 12px;text-align:left;border-bottom:1px solid var(--bd)}
+.guide-table td{padding:10px 12px;border-bottom:1px solid var(--bd);font-size:13px;vertical-align:top;line-height:1.5}
+.guide-table td:first-child{font-family:'IBM Plex Mono',monospace;font-weight:600}
+.guide-crit{padding:12px 0;border-bottom:1px solid var(--bd)}
+.guide-crit:last-child{border-bottom:none}
+.guide-crit-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.guide-crit-abbr{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--acc)}
+.guide-crit-name{font-size:13px;font-weight:500}
+.guide-crit-desc{font-size:12px;color:var(--t2);line-height:1.6}
+
+/* SETTINGS */
+.sr{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--bd)}
+.sr:last-child{border-bottom:none}
+.sr-l{font-size:13px;font-weight:500}
+.sr-d{font-size:12px;color:var(--t2);margin-top:2px}
+
+/* EMPTY */
+.empty{padding:40px 0;text-align:center}
+.empty-i{font-size:24px;display:block;margin-bottom:8px;opacity:.3}
+.empty-t{font-size:13px;color:var(--t3)}
+
+@media(max-width:680px){
+  #sb{display:none}
+  #mn{padding:20px 16px}
+  .crits{grid-template-columns:1fr}
+  .res-top{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ACTIVATE -->
+<div class="screen" id="scrA">
+  <div class="sc-box">
+    <div class="sc-mark"><b>Bymiles</b> / IELTS Pro</div>
+    <div class="sc-h">Litsenziya kaliti</div>
+    <div class="sc-p">Real IELTS examiner kabi baholash uchun kalitingizni kiriting.</div>
+    <div class="sc-feats">
+      <div class="sc-feat">Writing Task 1 + Task 2 — 4 kriteriy, 0–9 band</div>
+      <div class="sc-feat">Speaking Part 1/2/3 — official descriptors</div>
+      <div class="sc-feat">Aniq xatolar + vocabulary upgrade</div>
+      <div class="sc-feat">Ma'lumotlaringiz faqat siz qurilmangizda</div>
+    </div>
+    <input class="f f-key" id="keyIn" placeholder="BYML-XXXX-XXXX-XXXX" maxlength="19"/>
+    <div class="f-err mono" id="keyErr"></div>
+    <button class="btn btn-p btn-full" id="activateBtn" onclick="activate()">Kirish →</button>
+    <div style="margin-top:20px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t3)">Kalit yo'qmi? → @bymiles</div>
+  </div>
+</div>
+
+<!-- LOCK -->
+<div class="screen hidden" id="scrL">
+  <div class="sc-box">
+    <div class="sc-mark"><b>Bymiles</b> / IELTS Pro</div>
+    <div class="sc-h" id="lockH">Obuna tugadi</div>
+    <div class="sc-p" id="lockP">Muddatingiz tugadi. Barcha tarixingiz qurilmangizda saqlanib qoldi.</div>
+    <input class="f f-key" id="renewIn" placeholder="BYML-XXXX-XXXX-XXXX" maxlength="19"/>
+    <div class="f-err mono" id="renewErr"></div>
+    <button class="btn btn-p btn-full" onclick="renew()">Yangilash →</button>
+    <div style="margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t3)">Yangi kalit → @bymiles</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <aside id="sb">
+    <div class="sb-top">
+      <div class="sb-wm"><b>Bymiles</b> Pro</div>
+      <div class="sb-name">IELTS Examiner</div>
+    </div>
+    <div class="sb-cred">
+      <div class="sb-cred-lbl">Tekshirishlar</div>
+      <div class="sb-cred-bar"><div class="sb-cred-fill" id="cFill"></div></div>
+      <div class="sb-cred-meta">
+        <div><span class="sb-cred-n" id="cNum">50</span><span class="sb-cred-u"> qoldi</span></div>
+        <div class="sb-cred-d" id="cDays">30 kun</div>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <div class="ni on" id="ni-w" onclick="nav('w')"><span class="ni-i">✍</span> Writing</div>
+      <div class="ni" id="ni-s" onclick="nav('s')"><span class="ni-i">◎</span> Speaking</div>
+      <div class="ni" id="ni-h" onclick="nav('h')"><span class="ni-i">≡</span> Tarix</div>
+      <div class="ni" id="ni-g" onclick="nav('g')"><span class="ni-i">?</span> Qo'llanma</div>
+      <div class="ni" id="ni-set" onclick="nav('set')"><span class="ni-i">⚙</span> Sozlamalar</div>
+    </nav>
+    <div class="sb-bot">
+      <div class="th-row" onclick="toggleTheme()">
+        <span class="th-lbl" id="thLbl">DARK</span>
+        <div class="tog" id="togEl"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="mn">
+    <!-- WRITING -->
+    <div class="view on" id="view-w">
+      <div class="ph"><div class="ph-t">Writing Checker</div><div class="ph-s">Official IELTS band descriptors — 4 kriteriy, 0–9 band score</div></div>
+      <div class="alert alert-err hidden" id="wNC">Tekshirishlar tugadi → @bymiles orqali yangi kalit oling</div>
+      <div class="task-tog">
+        <button class="tt on" id="tw1" onclick="setWT(1)">TASK 1 — GRAFIK / JADVAL</button>
+        <button class="tt" id="tw2" onclick="setWT(2)">TASK 2 — FIKR / MUNOZARA</button>
+      </div>
+      <div class="fsec"><label class="f-lbl">Topshiriq (ixtiyoriy)</label><input class="f" id="wQ" placeholder="Masalan: The chart below shows... / Some people argue that..."/></div>
+      <div class="fsec"><label class="f-lbl" id="wLbl">Essay (min 250 so'z)</label>
+        <div class="fw"><textarea class="f" id="wE" placeholder="Essayingizni shu yerga yozing yoki nusxa ko'chiring..." oninput="wcCount('wE','wWC','w')"></textarea><span class="wc mono" id="wWC">0 so'z</span></div>
+      </div>
+      <div class="act-row">
+        <button class="btn btn-p" id="wBtn" onclick="analyze('w')">Tahlil qilish →</button>
+        <span class="act-h" id="wHint">Band + 4 kriteriy + xatolar + maslahatlar</span>
+      </div>
+      <div id="wRes" style="margin-top:24px"></div>
+    </div>
+
+    <!-- SPEAKING -->
+    <div class="view" id="view-s">
+      <div class="ph"><div class="ph-t">Speaking Checker</div><div class="ph-s">FC · LR · GRA · Pronunciation — official descriptors</div></div>
+      <div class="alert alert-err hidden" id="sNC">Tekshirishlar tugadi → @bymiles orqali yangi kalit oling</div>
+      <div class="ptabs">
+        <button class="ptab on" id="sp1" onclick="setSP(1)">PART 1</button>
+        <button class="ptab" id="sp2" onclick="setSP(2)">PART 2</button>
+        <button class="ptab" id="sp3" onclick="setSP(3)">PART 3</button>
+      </div>
+      <div class="fsec"><label class="f-lbl">Savol</label><input class="f" id="sQ" placeholder="Masalan: Describe a place you enjoy visiting..."/></div>
+      <div class="fsec"><label class="f-lbl">Javob</label>
+        <div class="fw"><textarea class="f" id="sA" placeholder="Gaplashgandek yozing — tabiiy, o'z uslubingizda..." style="min-height:130px" oninput="wcCount('sA','sWC','s')"></textarea><span class="wc mono" id="sWC">0 so'z</span></div>
+      </div>
+      <div class="act-row">
+        <button class="btn btn-p" id="sBtn" onclick="analyze('s')">Tahlil qilish →</button>
+        <span class="act-h">Fluency · Vocabulary · Grammar · Pronunciation</span>
+      </div>
+      <div id="sRes" style="margin-top:24px"></div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="view" id="view-h">
+      <div class="ph"><div class="ph-t">Tarix</div><div class="ph-s">Faqat sizning qurilmangizda — hech qayerga yuborilmaydi</div></div>
+      <div id="histEl"></div>
+    </div>
+
+    <!-- GUIDE -->
+    <div class="view" id="view-g">
+      <div class="ph"><div class="ph-t">IELTS Qo'llanma</div><div class="ph-s">Band scoring va kriteriyalar haqida</div></div>
+      <div id="guideEl"></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="view" id="view-set">
+      <div class="ph"><div class="ph-t">Sozlamalar</div></div>
+      <div id="setEl"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const LS = 'bm_v3';
+let S = { theme:'dark', activatedAt:null, key:null, credits:0, maxC:50, days:30, history:[] };
+let wTask = 2, sPart = 1;
+
+function load(){ try{ const r=localStorage.getItem(LS); if(r) S=JSON.parse(r); }catch{} }
+function save(){ try{ localStorage.setItem(LS,JSON.stringify(S)); }catch{} }
+function dLeft(){ return S.activatedAt ? Math.max(0, S.days - Math.floor((Date.now()-S.activatedAt)/86400000)) : 0; }
+
+async function boot(){
+  load(); applyTheme();
+  if(!S.activatedAt){ show('scrA'); return; }
+  if(dLeft()===0 && S.credits<=0){ show('scrL'); return; }
+  show('app'); refresh(); renderGuide(); renderSet();
+}
+
+function show(id){ ['scrA','scrL','app'].forEach(s=>document.getElementById(s)?.classList.toggle('hidden',s!==id)); }
+
+async function activate(){
+  const k = document.getElementById('keyIn').value.trim().toUpperCase();
+  const btn = document.getElementById('activateBtn');
+  document.getElementById('keyErr').textContent = 'Tekshirilmoqda...';
+  btn.disabled = true;
+  try{
+    const r = await fetch('/api/keys/validate', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({key:k}) });
+    const data = await r.json();
+    if(!data.valid){ document.getElementById('keyErr').textContent = 'Kalit noto\'g\'ri'; btn.disabled=false; return; }
+    S = {...S, activatedAt:Date.now(), key:k, credits:data.credits, maxC:data.credits, days:data.days };
+    save(); show('app'); refresh(); renderGuide(); renderSet();
+    document.getElementById('keyErr').textContent = '';
+  }catch(e){ document.getElementById('keyErr').textContent = 'Server bilan bog\'lanishda xatolik'; }
+  btn.disabled = false;
+}
+
+async function renew(){
+  const k = document.getElementById('renewIn').value.trim().toUpperCase();
+  const r = await fetch('/api/keys/validate', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({key:k}) });
+  const data = await r.json();
+  if(!data.valid){ document.getElementById('renewErr').textContent = 'Kalit noto\'g\'ri'; return; }
+  S = {...S, activatedAt:Date.now(), key:k, credits:data.credits, maxC:data.credits, days:data.days };
+  save(); show('app'); refresh();
+}
+
+function refresh(){
+  const c=S.credits, dl=dLeft(), max=S.maxC||50;
+  document.getElementById('cNum').textContent = c;
+  document.getElementById('cFill').style.width = (Math.min(c/max,1)*100)+'%';
+  document.getElementById('cDays').textContent = dl+' kun';
+  const no = c<=0;
+  document.getElementById('wNC').classList.toggle('hidden',!no);
+  document.getElementById('sNC').classList.toggle('hidden',!no);
+  document.getElementById('wBtn').disabled = no;
+  document.getElementById('sBtn').disabled = no;
+}
+
+function nav(v){
+  document.querySelectorAll('.ni').forEach(el=>el.classList.remove('on'));
+  document.getElementById('ni-'+v)?.classList.add('on');
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('on'));
+  document.getElementById('view-'+v)?.classList.add('on');
+  if(v==='h') renderHist();
+  if(v==='set') renderSet();
+}
+
+function setWT(n){
+  wTask=n;
+  document.getElementById('tw1').classList.toggle('on',n===1);
+  document.getElementById('tw2').classList.toggle('on',n===2);
+  document.getElementById('wLbl').textContent = n===1 ? 'Essay (min 150 so\'z)' : 'Essay (min 250 so\'z)';
+  document.getElementById('wHint').textContent = n===1 ? 'Min 150 so\'z · TR, CC, LR, GRA' : 'Min 250 so\'z · TA, CC, LR, GRA';
+}
+function setSP(n){
+  sPart=n;
+  [1,2,3].forEach(i=>document.getElementById('sp'+i).classList.toggle('on',i===n));
+}
+
+function wcCount(fid,cid,type){
+  const t=document.getElementById(fid).value.trim();
+  const w=t?t.split(/\s+/).filter(x=>x).length:0;
+  const min=type==='w'&&wTask===1?150:(type==='w'?250:40);
+  const el=document.getElementById(cid);
+  el.textContent=w+' so\'z';
+  el.className='wc mono'+(w>=min?' ok':(w>0?' w':''));
+}
+
+async function analyze(type){
+  const isW=type==='w';
+  const text=document.getElementById(isW?'wE':'sA').value.trim();
+  const question=document.getElementById(isW?'wQ':'sQ').value.trim();
+  const resEl=document.getElementById(isW?'wRes':'sRes');
+  const btn=document.getElementById(isW?'wBtn':'sBtn');
+
+  if(text.split(/\s+/).filter(x=>x).length<25){
+    resEl.innerHTML='<div class="alert alert-warn">Kamida 25 so\'z yozing</div>'; return;
+  }
+
+  btn.disabled=true;
+  resEl.innerHTML='<div class="ld"><div class="ld-sp"></div><div class="ld-t">TAHLIL QILINMOQDA</div></div>';
+
+  try{
+    const r=await fetch('/api/analyze',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({ type:isW?'writing':'speaking', task:isW?wTask:sPart, question, text, keyCredentials:S.key })
+    });
+    const data=await r.json();
+    if(data.error){ resEl.innerHTML=`<div class="alert alert-err">${data.error}</div>`; btn.disabled=S.credits<=0; return; }
+    S.credits=Math.max(0,S.credits-1);
+    S.history.unshift({ id:Date.now(), type, sub:isW?`Task ${wTask}`:`Part ${sPart}`, text:text.slice(0,100), result:data.result, date:new Date().toLocaleDateString('uz') });
+    if(S.history.length>60) S.history=S.history.slice(0,60);
+    save(); refresh();
+    resEl.innerHTML=renderResult(data.result,type);
+    resEl.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){
+    resEl.innerHTML=`<div class="alert alert-err">Xatolik: ${e.message}</div>`;
+  }
+  btn.disabled=S.credits<=0;
+}
+
+function bc(b){ if(b>=7.5)return'var(--ok)'; if(b>=6.5)return'var(--acc)'; if(b>=5.5)return'var(--warn)'; return'var(--err)'; }
+
+function renderResult(r,type){
+  if(!r?.criteria) return '<div class="alert alert-err">Natijani tahlil qilib bo\'lmadi. Qaytadan urinib ko\'ring.</div>';
+  const band=r.overall_band||0; const col=bc(band);
+  const crits=Object.values(r.criteria||{});
+  const critHTML=crits.map(c=>{
+    const cc=bc(c.band||0);
+    return`<div class="crit"><div class="crit-top"><div><div class="crit-name">${c.name}</div><div class="crit-abbr">${c.abbr}</div></div><div class="crit-sc" style="color:${cc}">${c.band||0}</div></div><div class="crit-bar"><div class="crit-bar-fill" style="width:${(c.band||0)/9*100}%;background:${cc}"></div></div><div class="crit-fb">${c.feedback||''}</div></div>`;
+  }).join('');
+  const errHTML=(r.errors||[]).map(e=>`<div class="ei"><div class="ei-o">${e.original}</div><div class="ei-f">→ ${e.fixed}</div><div class="ei-w">${e.explanation}</div></div>`).join('');
+  const vocHTML=(r.vocabulary_upgrade||[]).map(v=>`<div class="vi"><div class="vi-f">${v.basic}</div><div class="vi-t">→ ${v.better}</div><div class="vi-w">${v.reason}</div></div>`).join('');
+  const tipHTML=(r.tips||[]).map((t,i)=>`<div class="ti"><span class="ti-n">0${i+1}</span><span class="ti-t">${t}</span></div>`).join('');
+  return`
+    <div class="res-top">
+      <div class="res-band"><div class="res-band-n" style="color:${col}">${band}</div><div class="res-band-l">BAND SCORE</div></div>
+      <div class="res-sep"></div>
+      <div class="res-info"><div class="res-info-title">${r.band_label||''}</div><div class="res-info-tag" style="color:${col};border-color:${col}">Overall ${band}</div><div class="res-info-sum">${r.summary||''}</div></div>
+    </div>
+    <div class="crits">${critHTML}</div>
+    ${errHTML?`<div class="det"><div class="det-h">Grammatika xatolari</div>${errHTML}</div>`:''}
+    ${vocHTML?`<div class="det"><div class="det-h">Vocabulary yaxshilash</div>${vocHTML}</div>`:''}
+    ${tipHTML?`<div class="det"><div class="det-h">Maslahatlar</div>${tipHTML}</div>`:''}`;
+}
+
+function renderHist(){
+  const el=document.getElementById('histEl'); if(!el)return;
+  if(!S.history.length){ el.innerHTML='<div class="empty"><span class="empty-i">≡</span><div class="empty-t">Hali tekshirish yo\'q</div></div>'; return; }
+  el.innerHTML=S.history.map((h,i)=>{
+    const band=h.result?.overall_band||0; const col=bc(band);
+    return`<div class="hr"><div class="hr-b" style="color:${col}">${band}</div><div class="hr-meta" onclick="openH(${i})"><div class="hr-type">${h.type==='w'?'WRITING':'SPEAKING'} · ${h.sub} · ${h.date}</div><div class="hr-prev">${h.text}...</div></div><div class="hr-date">${h.date}</div><div class="hr-del" onclick="delH(${i})">×</div></div>`;
+  }).join('');
+}
+function openH(i){
+  const h=S.history[i]; if(!h)return;
+  nav(h.type);
+  setTimeout(()=>{ const el=document.getElementById(h.type==='w'?'wRes':'sRes'); if(el){ el.innerHTML=renderResult(h.result,h.type); el.scrollIntoView({behavior:'smooth'}); } },80);
+}
+function delH(i){ S.history.splice(i,1); save(); renderHist(); }
+
+function renderGuide(){
+  const el=document.getElementById('guideEl'); if(!el)return;
+  const rows=[['9','Expert','Xatosiz, mukammal'],['8','Very Good','Juda kam xato'],['7','Good','Ayrim xatolar, lekin keng'],['6','Competent','Asosiy egallagan'],['5','Modest','Ko\'p xatolar'],['4','Limited','Cheklangan'],];
+  el.innerHTML=`<table class="guide-table" style="margin-bottom:24px"><tr><th>Band</th><th>Daraja</th><th>Tavsif</th></tr>${rows.map(([b,l,d])=>`<tr><td style="color:${bc(parseFloat(b))}">${b}.0</td><td>${l}</td><td style="color:var(--t2)">${d}</td></tr>`).join('')}</table>
+  <div style="margin-bottom:20px"><div class="det-h" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--bd)">Writing kriteriyalari</div>
+  ${[['TA/TR','Task Achievement/Response','Topshiriqqa to\'liq javob berish, asosiy fikr, argumentlar.'],['CC','Coherence & Cohesion','Matn oqimi, paragraf tuzilishi, bog\'lovchilar.'],['LR','Lexical Resource','So\'z boyligi, sinonimlar, academic vocabulary.'],['GRA','Grammatical Range & Accuracy','Murakkab gaplar va to\'g\'ri ishlatish.']].map(([a,n,d])=>`<div class="guide-crit"><div class="guide-crit-head"><span class="guide-crit-abbr">${a}</span><span class="guide-crit-name">${n}</span></div><div class="guide-crit-desc">${d}</div></div>`).join('')}</div>
+  <div><div class="det-h" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--bd)">Speaking kriteriyalari</div>
+  ${[['FC','Fluency & Coherence','Gapirish oqimi, to\'xtab qolmaslik, mantiqiy bog\'liqlik.'],['LR','Lexical Resource','So\'z boyligini ko\'rsatish, idiomalar, natural expressions.'],['GRA','Grammatical Range & Accuracy','Murakkab gaplar va to\'g\'ri ishlatish.'],['PR','Pronunciation','Talaffuz, stress, intonatsiya, tushunarlilik.']].map(([a,n,d])=>`<div class="guide-crit"><div class="guide-crit-head"><span class="guide-crit-abbr">${a}</span><span class="guide-crit-name">${n}</span></div><div class="guide-crit-desc">${d}</div></div>`).join('')}</div>`;
+}
+
+function renderSet(){
+  const el=document.getElementById('setEl'); if(!el)return;
+  el.innerHTML=`<div style="border-top:1px solid var(--bd)">
+    <div class="sr"><div><div class="sr-l">Litsenziya</div><div class="sr-d mono" style="font-size:11px">${S.key||'—'}</div></div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t2)">${dLeft()} kun · ${S.credits} tekshirish</div></div>
+    <div class="sr"><div><div class="sr-l">Mavzu</div><div class="sr-d">Dark / Light</div></div><div class="tog${S.theme==='light'?' on':''}" onclick="toggleTheme()"></div></div>
+    <div class="sr"><div><div class="sr-l">Tarixni tozalash</div><div class="sr-d">${S.history.length} ta yozuv</div></div><button class="btn btn-sm btn-err" onclick="clearHist()">O'chirish</button></div>
+  </div>`;
+}
+function clearHist(){ if(!confirm('Tarix o\'chirilsinmi?'))return; S.history=[]; save(); renderHist(); renderSet(); }
+
+function toggleTheme(){ S.theme=S.theme==='dark'?'light':'dark'; save(); applyTheme(); renderSet(); }
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme',S.theme);
+  const on=S.theme==='light';
+  document.getElementById('togEl')?.classList.toggle('on',on);
+  document.getElementById('thLbl').textContent=on?'LIGHT':'DARK';
+}
+
+['keyIn','renewIn'].forEach(id=>{
+  document.addEventListener('DOMContentLoaded',()=>{
+    const el=document.getElementById(id); if(!el)return;
+    el.addEventListener('input',function(){
+      let v=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16);
+      let r=''; for(let i=0;i<v.length;i++){if(i>0&&i%4===0)r+='-';r+=v[i];} this.value=r;
+    });
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'){id==='keyIn'?activate():renew();}});
+  });
+});
+
+boot();
+</script>
+</body>
+</html>

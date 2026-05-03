@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bymiles Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+[data-theme=dark]{--bg:#060608;--s1:#0E0E12;--s2:#16161C;--s3:#1E1E26;--s4:#26262F;--t1:#EEEEFF;--t2:#7070A0;--t3:#3A3A58;--bd:#1A1A28;--bd2:#262638;--acc:#5B5BFF;--ok:#00CC7A;--warn:#F5A623;--err:#FF4560;--gold:#F5A623}
+[data-theme=light]{--bg:#F6F6FC;--s1:#FFFFFF;--s2:#F0F0F8;--s3:#E8E8F2;--s4:#E0E0EC;--t1:#0A0A24;--t2:#5C5C88;--t3:#A8A8C4;--bd:#E0E0EE;--bd2:#CECEDE;--acc:#4040E0;--ok:#009960;--warn:#C87800;--err:#CC3050;--gold:#C87800}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-width:thin;scrollbar-color:var(--s4) transparent}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--s4)}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;font-size:14px;line-height:1.6}
+.mono{font-family:'IBM Plex Mono',monospace}
+button{cursor:pointer;font-family:'IBM Plex Sans',sans-serif;border:none;outline:none;background:none;color:inherit}
+input,select{font-family:'IBM Plex Sans',sans-serif;color:var(--t1);outline:none;background:none}
+.hidden{display:none!important}
+
+/* LOGIN */
+.login-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:100}
+.login-box{width:100%;max-width:340px;padding:0 24px}
+.login-mark{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--err);margin-bottom:40px}
+.login-h{font-size:18px;font-weight:600;letter-spacing:-.3px;margin-bottom:20px}
+.f{width:100%;padding:10px 12px;background:var(--s2);border:1px solid var(--bd2);color:var(--t1);font-size:14px;margin-bottom:10px;transition:border .12s}
+.f:focus{border-color:var(--acc)}
+.f::placeholder{color:var(--t3)}
+.btn{padding:10px 20px;font-size:13px;font-weight:600;letter-spacing:.03em;border:1px solid transparent;cursor:pointer;transition:all .12s}
+.btn-p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn-p:hover{filter:brightness(1.1)}
+.btn-full{width:100%}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-g{background:transparent;border-color:var(--bd2);color:var(--t2)}
+.btn-g:hover{border-color:var(--t2);color:var(--t1)}
+.btn-err{background:rgba(255,69,96,.08);border:1px solid rgba(255,69,96,.2);color:var(--err)}
+.err-t{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--err);height:16px;margin-bottom:8px}
+
+/* APP */
+#aApp{display:flex;min-height:100vh}
+#aSb{width:220px;background:var(--s1);border-right:1px solid var(--bd);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0}
+.asb-top{padding:22px 20px 18px;border-bottom:1px solid var(--bd)}
+.asb-mark{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--err)}
+.asb-name{font-size:15px;font-weight:600;color:var(--t1);margin-top:3px}
+.asb-email{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--t3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asb-nav{flex:1;padding:6px 0}
+.ani{display:flex;align-items:center;gap:9px;padding:9px 20px;font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;border-left:2px solid transparent;transition:all .1s}
+.ani:hover{color:var(--t1);background:var(--s2)}
+.ani.on{color:var(--t1);border-left-color:var(--err);background:var(--s2)}
+.asb-bot{padding:14px 20px;border-top:1px solid var(--bd)}
+.logout-btn{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t3);cursor:pointer;letter-spacing:.06em;text-transform:uppercase}
+.logout-btn:hover{color:var(--err)}
+
+#aMn{flex:1;overflow-y:auto;padding:36px 44px;max-width:800px}
+.av{display:none}
+.av.on{display:block}
+.aph{margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--bd)}
+.aph-t{font-size:19px;font-weight:600;letter-spacing:-.3px}
+.aph-s{font-size:13px;color:var(--t2);margin-top:3px}
+
+/* STATS */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);margin-bottom:24px}
+.stat-card{background:var(--s1);padding:18px 20px}
+.stat-lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.stat-val{font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:600;color:var(--t1)}
+.stat-sub{font-size:12px;color:var(--t3);margin-top:4px}
+
+/* KEY GEN */
+.gen-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.opt-lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:8px;display:block}
+.pills{display:flex;gap:5px;flex-wrap:wrap}
+.pill{padding:6px 14px;font-size:12px;font-family:'IBM Plex Mono',monospace;font-weight:500;border:1px solid var(--bd2);color:var(--t2);cursor:pointer;transition:all .1s;background:transparent}
+.pill.on{border-color:var(--acc);color:var(--acc)}
+.gen-row{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.gen-row label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3)}
+.num-in{width:60px;padding:8px 10px;background:var(--s2);border:1px solid var(--bd2);color:var(--t1);font-family:'IBM Plex Mono',monospace;font-size:13px;text-align:center}
+.num-in:focus{border-color:var(--acc)}
+
+/* GENERATED KEYS */
+.gen-result{background:var(--s2);border:1px solid var(--bd2);padding:16px;margin-top:16px}
+.gen-result-h{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.key-list{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow-y:auto}
+.key-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--s1);border:1px solid var(--bd)}
+.key-str{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--t1);letter-spacing:.5px}
+.key-cp{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--acc);cursor:pointer}
+.key-cp:hover{text-decoration:underline}
+
+/* KEYS TABLE */
+.kt{width:100%;border-collapse:collapse}
+.kt th{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--t3);padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd)}
+.kt td{padding:10px 12px;border-bottom:1px solid var(--bd);font-size:13px;vertical-align:middle}
+.kt td.mono{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.3px}
+.kt-del{font-size:13px;color:var(--t3);cursor:pointer;padding:2px 4px}
+.kt-del:hover{color:var(--err)}
+
+/* FILTER */
+.filter-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.filter-lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t3);letter-spacing:.06em;text-transform:uppercase}
+
+/* ALERT */
+.alert{padding:10px 14px;border-left:2px solid;font-family:'IBM Plex Mono',monospace;font-size:12px;margin-bottom:12px}
+.alert-ok{border-color:var(--ok);color:var(--ok);background:rgba(0,204,122,.05)}
+.alert-err{border-color:var(--err);color:var(--err);background:rgba(255,69,96,.05)}
+
+/* EMPTY */
+.empty{padding:40px 0;text-align:center}
+.empty-t{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--t3)}
+
+/* THEME */
+.th-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;cursor:pointer}
+.th-lbl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t3)}
+.tog{width:30px;height:16px;background:var(--s4);border-radius:8px;position:relative;transition:background .12s}
+.tog.on{background:var(--acc)}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .12s}
+.tog.on::after{left:16px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScr">
+  <div class="login-box">
+    <div class="login-mark">Bymiles / Admin Panel</div>
+    <div class="login-h">Kirish</div>
+    <input class="f" id="loginEmail" type="email" placeholder="Email" value="gofurovy7@gmail.com"/>
+    <input class="f" id="loginPass" type="password" placeholder="Parol"/>
+    <div class="err-t" id="loginErr"></div>
+    <button class="btn btn-p btn-full" onclick="doLogin()">Kirish →</button>
+  </div>
+</div>
+
+<!-- ADMIN APP -->
+<div id="aApp" class="hidden">
+  <aside id="aSb">
+    <div class="asb-top">
+      <div class="asb-mark">Admin Panel</div>
+      <div class="asb-name">Bymiles IELTS Pro</div>
+      <div class="asb-email" id="adminEmail"></div>
+    </div>
+    <nav class="asb-nav">
+      <div class="ani on" id="ani-dash" onclick="anav('dash')">📊 Dashboard</div>
+      <div class="ani" id="ani-gen" onclick="anav('gen')">🔑 Kalit yaratish</div>
+      <div class="ani" id="ani-keys" onclick="anav('keys')">📋 Barcha kalitlar</div>
+    </nav>
+    <div class="asb-bot">
+      <div class="th-row" onclick="toggleTheme()">
+        <span class="th-lbl" id="thLbl">DARK</span>
+        <div class="tog" id="togEl"></div>
+      </div>
+      <div class="logout-btn" onclick="logout()" style="margin-top:12px">← Chiqish</div>
+    </div>
+  </aside>
+
+  <main id="aMn">
+    <!-- DASHBOARD -->
+    <div class="av on" id="av-dash">
+      <div class="aph"><div class="aph-t">Dashboard</div><div class="aph-s">Umumiy statistika</div></div>
+      <div class="stat-grid" id="statsGrid">
+        <div class="stat-card"><div class="stat-lbl">Jami kalitlar</div><div class="stat-val" id="stTotal">—</div></div>
+        <div class="stat-card"><div class="stat-lbl">Bu hafta</div><div class="stat-val" id="stWeek">—</div></div>
+        <div class="stat-card"><div class="stat-lbl">Bugun</div><div class="stat-val" id="stToday">—</div></div>
+      </div>
+      <div id="dashBreakdown"></div>
+    </div>
+
+    <!-- KEY GEN -->
+    <div class="av" id="av-gen">
+      <div class="aph"><div class="aph-t">Kalit yaratish</div><div class="aph-s">Foydalanuvchilarga berish uchun litsenziya kalitlari</div></div>
+      <div id="genAlert"></div>
+      <div class="gen-grid">
+        <div>
+          <label class="opt-lbl">Tekshirishlar soni</label>
+          <div class="pills" id="cPills">
+            <div class="pill" data-c="20" onclick="selC(20)">20</div>
+            <div class="pill on" data-c="50" onclick="selC(50)">50</div>
+            <div class="pill" data-c="100" onclick="selC(100)">100</div>
+            <div class="pill" data-c="200" onclick="selC(200)">200</div>
+          </div>
+        </div>
+        <div>
+          <label class="opt-lbl">Muddat (kun)</label>
+          <div class="pills" id="dPills">
+            <div class="pill" data-d="7" onclick="selD(7)">7 kun</div>
+            <div class="pill" data-d="14" onclick="selD(14)">14 kun</div>
+            <div class="pill on" data-d="30" onclick="selD(30)">30 kun</div>
+            <div class="pill" data-d="60" onclick="selD(60)">60 kun</div>
+            <div class="pill" data-d="90" onclick="selD(90)">90 kun</div>
+          </div>
+        </div>
+      </div>
+      <div class="gen-row">
+        <label>Soni</label>
+        <input class="num-in" id="genCount" type="number" min="1" max="50" value="1"/>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--t3)">(maks 50)</span>
+      </div>
+      <button class="btn btn-p" onclick="genKeys()">Yaratish →</button>
+      <div id="genResult"></div>
+    </div>
+
+    <!-- ALL KEYS -->
+    <div class="av" id="av-keys">
+      <div class="aph"><div class="aph-t">Barcha kalitlar</div><div class="aph-s" id="keysCount">Yuklanmoqda...</div></div>
+      <div class="filter-row">
+        <span class="filter-lbl">Filtr:</span>
+        <div class="pills" id="filterPills">
+          <div class="pill on" data-f="all" onclick="filterKeys('all')">Barchasi</div>
+          <div class="pill" data-f="20" onclick="filterKeys('20')">20 kredit</div>
+          <div class="pill" data-f="50" onclick="filterKeys('50')">50 kredit</div>
+          <div class="pill" data-f="100" onclick="filterKeys('100')">100 kredit</div>
+          <div class="pill" data-f="200" onclick="filterKeys('200')">200 kredit</div>
+        </div>
+        <button class="btn btn-sm btn-g" onclick="loadKeys()" style="margin-left:auto">↻ Yangilash</button>
+      </div>
+      <div id="keysTable"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+let TOKEN = localStorage.getItem('bm_admin_token') || '';
+let theme = localStorage.getItem('bm_admin_theme') || 'dark';
+let selCredits = 50, selDays = 30;
+let allKeys = [];
+let activeFilter = 'all';
+
+document.documentElement.setAttribute('data-theme', theme);
+
+// Check if already logged in
+window.addEventListener('DOMContentLoaded', () => {
+  if (TOKEN) tryAutoLogin();
+});
+
+async function tryAutoLogin() {
+  try {
+    const r = await fetch('/api/admin/stats', { headers: { Authorization: 'Bearer ' + TOKEN } });
+    if (r.ok) { showApp(); loadDash(); }
+    else { TOKEN = ''; localStorage.removeItem('bm_admin_token'); }
+  } catch { TOKEN = ''; }
+}
+
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  document.getElementById('loginErr').textContent = 'Kirilmoqda...';
+  try {
+    const r = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password: pass })
+    });
+    const data = await r.json();
+    if (!r.ok) { document.getElementById('loginErr').textContent = data.error || 'Xatolik'; return; }
+    TOKEN = data.token;
+    localStorage.setItem('bm_admin_token', TOKEN);
+    document.getElementById('adminEmail').textContent = email;
+    showApp(); loadDash();
+  } catch (e) {
+    document.getElementById('loginErr').textContent = 'Server bilan bog\'lanishda xatolik';
+  }
+}
+
+document.getElementById('loginPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+function showApp() {
+  document.getElementById('loginScr').classList.add('hidden');
+  document.getElementById('aApp').classList.remove('hidden');
+  const stored = localStorage.getItem('bm_admin_email');
+  if (stored) document.getElementById('adminEmail').textContent = stored;
+}
+
+function logout() {
+  TOKEN = ''; localStorage.removeItem('bm_admin_token');
+  document.getElementById('loginScr').classList.remove('hidden');
+  document.getElementById('aApp').classList.add('hidden');
+}
+
+function anav(v) {
+  document.querySelectorAll('.ani').forEach(el => el.classList.remove('on'));
+  document.getElementById('ani-' + v)?.classList.add('on');
+  document.querySelectorAll('.av').forEach(el => el.classList.remove('on'));
+  document.getElementById('av-' + v)?.classList.add('on');
+  if (v === 'dash') loadDash();
+  if (v === 'keys') loadKeys();
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────────────────────────
+async function loadDash() {
+  try {
+    const r = await fetch('/api/admin/stats', { headers: { Authorization: 'Bearer ' + TOKEN } });
+    if (!r.ok) { if (r.status === 401) logout(); return; }
+    const data = await r.json();
+    document.getElementById('stTotal').textContent = data.total;
+    document.getElementById('stWeek').textContent = data.thisWeek;
+    const today = new Date().toDateString();
+    document.getElementById('stToday').textContent = '—';
+
+    let html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd)">';
+    html += '<div style="background:var(--s1);padding:18px 20px"><div class="stat-lbl">Kredit bo\'yicha</div>';
+    data.byCredits.forEach(c => {
+      html += `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bd);font-size:13px"><span>${c.credits} kredit</span><span class="mono" style="color:var(--t2)">${c.count} ta</span></div>`;
+    });
+    html += '</div><div style="background:var(--s1);padding:18px 20px"><div class="stat-lbl">Muddat bo\'yicha</div>';
+    data.byDays.forEach(d => {
+      html += `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bd);font-size:13px"><span>${d.days} kun</span><span class="mono" style="color:var(--t2)">${d.count} ta</span></div>`;
+    });
+    html += '</div></div>';
+    document.getElementById('dashBreakdown').innerHTML = html;
+  } catch (e) { console.error(e); }
+}
+
+// ── KEY GEN ───────────────────────────────────────────────────────────────────
+function selC(n) {
+  selCredits = n;
+  document.querySelectorAll('#cPills .pill').forEach(el => el.classList.toggle('on', parseInt(el.dataset.c) === n));
+}
+function selD(n) {
+  selDays = n;
+  document.querySelectorAll('#dPills .pill').forEach(el => el.classList.toggle('on', parseInt(el.dataset.d) === n));
+}
+
+async function genKeys() {
+  const count = parseInt(document.getElementById('genCount').value) || 1;
+  document.getElementById('genAlert').innerHTML = '';
+  document.getElementById('genResult').innerHTML = '';
+  try {
+    const r = await fetch('/api/admin/keys/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + TOKEN },
+      body: JSON.stringify({ credits: selCredits, days: selDays, count })
+    });
+    const data = await r.json();
+    if (!r.ok) { document.getElementById('genAlert').innerHTML = `<div class="alert alert-err">${data.error}</div>`; return; }
+
+    const keys = data.keys || [];
+    document.getElementById('genAlert').innerHTML = `<div class="alert alert-ok">${keys.length} ta kalit yaratildi — ${selCredits} kredit · ${selDays} kun</div>`;
+
+    let html = `<div class="gen-result"><div class="gen-result-h"><span>${keys.length} ta kalit</span><span class="key-cp" onclick="copyAll()">Hammasini nusxalash</span></div><div class="key-list" id="genKeyList">`;
+    keys.forEach((k, i) => {
+      html += `<div class="key-row"><span class="key-str" id="gk${i}">${k}</span><span class="key-cp" onclick="copyKey('gk${i}')">Nusxa</span></div>`;
+    });
+    html += '</div></div>';
+    document.getElementById('genResult').innerHTML = html;
+    window._generatedKeys = keys;
+  } catch (e) {
+    document.getElementById('genAlert').innerHTML = `<div class="alert alert-err">Xatolik: ${e.message}</div>`;
+  }
+}
+
+function copyKey(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent);
+  el.style.color = 'var(--ok)';
+  setTimeout(() => el.style.color = '', 800);
+}
+
+function copyAll() {
+  if (!window._generatedKeys) return;
+  navigator.clipboard.writeText(window._generatedKeys.join('\n'));
+}
+
+// ── ALL KEYS ──────────────────────────────────────────────────────────────────
+async function loadKeys() {
+  document.getElementById('keysTable').innerHTML = '<div class="empty"><div class="empty-t">Yuklanmoqda...</div></div>';
+  try {
+    const r = await fetch('/api/admin/keys', { headers: { Authorization: 'Bearer ' + TOKEN } });
+    if (!r.ok) { if (r.status === 401) logout(); return; }
+    const data = await r.json();
+    allKeys = data.keys || [];
+    document.getElementById('keysCount').textContent = allKeys.length + ' ta kalit';
+    renderKeysTable();
+  } catch (e) {
+    document.getElementById('keysTable').innerHTML = `<div class="alert alert-err">Xatolik: ${e.message}</div>`;
+  }
+}
+
+function filterKeys(f) {
+  activeFilter = f;
+  document.querySelectorAll('#filterPills .pill').forEach(el => el.classList.toggle('on', el.dataset.f === f));
+  renderKeysTable();
+}
+
+function renderKeysTable() {
+  const filtered = activeFilter === 'all' ? allKeys : allKeys.filter(k => k.credits === parseInt(activeFilter));
+  if (!filtered.length) {
+    document.getElementById('keysTable').innerHTML = '<div class="empty"><div class="empty-t">Kalit topilmadi</div></div>';
+    return;
+  }
+  let html = `<table class="kt"><tr><th>Kalit</th><th>Kredit</th><th>Kun</th><th>Sana</th><th></th></tr>`;
+  filtered.forEach(k => {
+    const date = new Date(k.created_at).toLocaleDateString('uz');
+    html += `<tr>
+      <td class="mono">${k.key_string}</td>
+      <td class="mono">${k.credits}</td>
+      <td class="mono">${k.days}</td>
+      <td style="color:var(--t2);font-size:12px">${date}</td>
+      <td><span class="key-cp" onclick="copyText('${k.key_string}')" style="margin-right:8px">Nusxa</span><span class="kt-del" onclick="delKey('${k.id}')">×</span></td>
+    </tr>`;
+  });
+  html += '</table>';
+  document.getElementById('keysTable').innerHTML = html;
+}
+
+async function delKey(id) {
+  if (!confirm('Bu kalitni o\'chirish?')) return;
+  try {
+    await fetch('/api/admin/keys/' + id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + TOKEN } });
+    await loadKeys();
+  } catch (e) { alert('Xatolik: ' + e.message); }
+}
+
+function copyText(t) { navigator.clipboard.writeText(t); }
+
+// ── THEME ─────────────────────────────────────────────────────────────────────
+function toggleTheme() {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('bm_admin_theme', theme);
+  document.documentElement.setAttribute('data-theme', theme);
+  const on = theme === 'light';
+  document.getElementById('togEl').classList.toggle('on', on);
+  document.getElementById('thLbl').textContent = on ? 'LIGHT' : 'DARK';
+}
+</script>
+</body>
+</html>
